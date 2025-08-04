@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sticky Notes Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Sticky Notes">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 Sticky Notes</h1>
+            <div class="header-actions">
+                <button class="btn-icon" id="addBtn" title="Add new note">
+                    <span>+</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <!-- Add Note Form -->
+            <div class="add-note-form" id="addNoteForm" style="display: none;">
+                <div class="form-container">
+                    <h2>Create New Note</h2>
+                    <textarea id="noteText" placeholder="What's on your mind?" rows="4" maxlength="500"></textarea>
+                    <div class="color-picker">
+                        <label>Choose color:</label>
+                        <div class="color-options">
+                            <button class="color-option yellow active" data-color="yellow"></button>
+                            <button class="color-option pink" data-color="pink"></button>
+                            <button class="color-option blue" data-color="blue"></button>
+                            <button class="color-option green" data-color="green"></button>
+                            <button class="color-option purple" data-color="purple"></button>
+                            <button class="color-option orange" data-color="orange"></button>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="saveBtn">Save Note</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes List -->
+            <div class="notes-container" id="notesContainer">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📋</div>
+                    <h3>No notes yet</h3>
+                    <p>Tap the + button to create your first sticky note!</p>
+                </div>
+                <div class="notes-grid" id="notesGrid"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Note Modal -->
+    <div class="modal" id="editModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Note</h2>
+                <button class="btn-close" id="closeModal">×</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="editNoteText" rows="6" maxlength="500"></textarea>
+                <div class="color-picker">
+                    <label>Choose color:</label>
+                    <div class="color-options" id="editColorOptions">
+                        <button class="color-option yellow" data-color="yellow"></button>
+                        <button class="color-option pink" data-color="pink"></button>
+                        <button class="color-option blue" data-color="blue"></button>
+                        <button class="color-option green" data-color="green"></button>
+                        <button class="color-option purple" data-color="purple"></button>
+                        <button class="color-option orange" data-color="orange"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="deleteNoteBtn">Delete</button>
+                <button class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveEditBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
